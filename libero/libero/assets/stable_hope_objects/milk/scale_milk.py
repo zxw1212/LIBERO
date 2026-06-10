@@ -4,7 +4,7 @@ Always reads from milk.xml.bak so re-running won't compound.
 
 Usage:
     python scale_milk.py                # uses SCALE_Y / SCALE_Z below  高 / 厚
-    python scale_milk.py 0.5 0.8        # override both
+    python scale_milk.py 0.5 0.7        # override both
     python scale_milk.py 1.0 1.0        # restore original
 """
 import shutil

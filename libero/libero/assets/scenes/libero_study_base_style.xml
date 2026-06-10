@@ -83,8 +83,17 @@
     <geom pos="-2 0 1.5" quat="0.5 0.5 0.5 0.5" size="1.5 1.5 0.01" type="box" conaffinity="0" contype="0" group="1" name="wall_rear_visual" material="walls_mat"/>
     <geom pos="3 0 1.5" quat="0.5 0.5 -0.5 -0.5" size="3 1.5 0.01" type="box" conaffinity="0" contype="0" group="1" name="wall_front_visual" material="walls_mat"/>
 
-    <light name="light1" diffuse=".8 .8 .8" dir="0 -.15 -1" directional="false" pos="1 1 4.0" specular="0.3 0.3 0.3" castshadow="false"/>
-    <light name="light2" diffuse=".8 .8 .8" dir="0 -.15 -1" directional="false" pos="-3. -3. 4.0" specular="0.3 0.3 0.3" castshadow="false"/>
+    <light name="light1" diffuse=".8 .8 .8" ambient="0.25 0.25 0.25" dir="0 -.15 -1" directional="false" pos="1 1 4.0" specular="0.3 0.3 0.3" castshadow="false"/>
+    <light name="light2" diffuse=".8 .8 .8" ambient="0.25 0.25 0.25" dir="0 -.15 -1" directional="false" pos="-3. -3. 4.0" specular="0.3 0.3 0.3" castshadow="false"/>
+    <!-- Fill light above the desk caddy so its compartments are not dark -->
+    <light name="caddy_light" diffuse="0.9 0.9 0.9" dir="0 0 -1" directional="false" pos="-0.4 -0.14 1.6" specular="0.1 0.1 0.1" castshadow="false"/>
+    <!-- Low-angle fills aimed INTO the caddy compartments: vertical inner walls have
+         horizontal normals, so top-down light barely reaches them no matter how bright.
+         castshadow=false lets these pass through the caddy's outer walls. -->
+    <light name="caddy_fill_front" diffuse="0.45 0.45 0.45" dir="-0.84 0 -0.55" directional="false" pos="0.45 -0.14 1.45" specular="0 0 0" castshadow="false"/>
+    <light name="caddy_fill_back" diffuse="0.45 0.45 0.45" dir="0.84 0 -0.55" directional="false" pos="-1.25 -0.14 1.45" specular="0 0 0" castshadow="false"/>
+    <light name="caddy_fill_left" diffuse="0.35 0.35 0.35" dir="0 -0.84 -0.55" directional="false" pos="-0.4 0.71 1.45" specular="0 0 0" castshadow="false"/>
+    <light name="caddy_fill_right" diffuse="0.35 0.35 0.35" dir="0 0.84 -0.55" directional="false" pos="-0.4 -0.99 1.45" specular="0 0 0" castshadow="false"/>
 
     <!-- front view -->
     <camera mode="fixed" name="frontview" pos="1.0 0 1.45" quat="0.56 0.43 0.43 0.56"/>
