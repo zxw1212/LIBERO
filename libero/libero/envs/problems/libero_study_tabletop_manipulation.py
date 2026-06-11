@@ -191,7 +191,8 @@ class Libero_Study_Tabletop_Manipulation(BDDLBaseDomain):
     def _setup_camera(self, mujoco_arena):
         mujoco_arena.set_camera(
             camera_name="agentview",
-            pos=[0.4586131746834771, 0.0, 1.6103500240372423],
+            # pos=[0.15, -0.03, 1.2963500240372423],
+            pos=[0.25, -0.05, 1.5],
             quat=[
                 0.6380177736282349,
                 0.3048497438430786,
