@@ -1,0 +1,21 @@
+<mujoco model="basket_butter_scene">
+  <include file="basket.xml"/>
+
+  <asset>
+    <texture file="../../stable_hope_objects/butter/texture_map.png" name="tex-butter" type="2d"/>
+    <material name="butter" reflectance="0.5" texrepeat="1 1" texture="tex-butter" texuniform="false"/>
+    <mesh file="../../stable_hope_objects/butter/visual/butter_vis.msh" name="butter_vis" scale="0.0075 0.0075 0.0075"/>
+  </asset>
+
+  <worldbody>
+    <geom type="plane" size="1 1 0.1" rgba="0.9 0.9 0.9 1"/>
+    <light pos="0 0 1.5" dir="0 0 -1"/>
+
+    <!-- butter starts above the lid hole; long axis along y to match the hole -->
+    <body name="butter" pos="0.03 0 0.25" quat="0.70711 0 0 0.70711">
+      <freejoint/>
+      <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="mesh" mesh="butter_vis" conaffinity="0" contype="0" group="1" material="butter"/>
+      <geom solimp="0.998 0.998 0.001" solref="0.001 1" density="100" friction="0.95 0.3 0.1" type="box" pos="0 0 0" quat="0.00530 0.00000 0.00530 0.00000" size="0.00871 0.01977 0.03809" group="0" rgba="1 0.41 0.71 0.5"/>
+    </body>
+  </worldbody>
+</mujoco>

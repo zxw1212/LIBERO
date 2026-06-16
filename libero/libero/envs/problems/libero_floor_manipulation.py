@@ -1,6 +1,11 @@
+import os
+
+import numpy as np
+from robosuite.models.objects import MujocoXMLObject
 from robosuite.utils.mjcf_utils import new_site
 
 from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem
+from libero.libero.envs.objects.google_scanned_objects import absolute_path
 from libero.libero.envs.robots import *
 from libero.libero.envs.objects import *
 from libero.libero.envs.predicates import *
@@ -50,11 +55,34 @@ class Libero_Floor_Manipulation(BDDLBaseDomain):
 
     def _load_objects_in_arena(self, mujoco_arena):
         objects_dict = self.parsed_problem["objects"]
+        # task "pick_up_the_butter_and_place_it_in_the_basket": use the capped
+        # basket variant (lid with a butter-shaped hole + hidden ballast)
+        # instead of the plain basket.xml. Same gate as _setup_camera.
+        use_basket_with_cap = "butter" in str(self.bddl_file_name) and "basket" in str(
+            self.bddl_file_name
+        )
         for category_name in objects_dict.keys():
             for object_name in objects_dict[category_name]:
-                self.objects_dict[object_name] = get_object_fn(category_name)(
-                    name=object_name
-                )
+                if category_name == "basket" and use_basket_with_cap:
+                    obj = MujocoXMLObject(
+                        os.path.join(
+                            str(absolute_path),
+                            "assets/stable_scanned_objects/basket/basket_with_cap.xml",
+                        ),
+                        name=object_name,
+                        joints=[dict(type="free", damping="0.0005")],
+                        obj_type="all",
+                        duplicate_collision_geoms=False,
+                    )
+                    obj.category_name = "basket"
+                    obj.rotation = (np.pi / 2, np.pi / 2)
+                    obj.rotation_axis = "x"
+                    obj.object_properties = {"vis_site_names": {}}
+                    self.objects_dict[object_name] = obj
+                else:
+                    self.objects_dict[object_name] = get_object_fn(category_name)(
+                        name=object_name
+                    )
 
     def _load_sites_in_arena(self, mujoco_arena):
         # Create site objects
@@ -182,9 +210,14 @@ class Libero_Floor_Manipulation(BDDLBaseDomain):
                     )
 
     def _setup_camera(self, mujoco_arena):
+        agentview_pos = [0.8965773716836134, 5.216182733499864e-07, 0.65]
+        # task "pick_up_the_butter_and_place_it_in_the_basket" (libero_object task-id 6):
+        # move agentview 50cm along the line from the camera to the basket at ~(0, 0.26, 0.035)
+        if "butter" in str(self.bddl_file_name) and "basket" in str(self.bddl_file_name):
+            agentview_pos = [0.5, 0.08, 0.45]
         mujoco_arena.set_camera(
             camera_name="agentview",
-            pos=[0.8965773716836134, 5.216182733499864e-07, 0.65],
+            pos=agentview_pos,
             quat=[
                 0.6182166934013367,
                 0.3432307541370392,
