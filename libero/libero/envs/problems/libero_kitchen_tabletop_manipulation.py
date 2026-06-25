@@ -1,3 +1,5 @@
+import os
+
 from robosuite.utils.mjcf_utils import new_site
 
 from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem
@@ -186,15 +188,39 @@ class Libero_Kitchen_Tabletop_Manipulation(BDDLBaseDomain):
                     )
 
     def _setup_camera(self, mujoco_arena):
-        mujoco_arena.set_camera(
-            camera_name="agentview",
-            pos=[0.6586131746834771, 0.0, 1.6103500240372423],
-            quat=[
+        # ---- agentview camera ----
+        # pos   = camera position [x, y, z] in world frame. For this front-facing
+        #         tabletop view: larger x  -> camera further back (zoom out / more
+        #         distance); larger z -> camera higher (more top-down).
+        # quat  = camera orientation [w, x, y, z]. Changing this tilts the view
+        #         angle (e.g. more downward pitch to see into the microwave).
+        # Default view used by every kitchen task:
+        agentview_pos = [0.6586131746834771, 0.0, 1.6103500240372423]
+        agentview_quat = [
+            0.6380177736282349,
+            0.3048497438430786,
+            0.30484986305236816,
+            0.6380177736282349,
+        ]
+
+        # Per-task override, keyed on the task name (== bddl file basename).
+        task_name = os.path.basename(self.bddl_file_name)
+        if "put_the_yellow_and_white_mug_in_the_microwave_and_close_it" in task_name:
+            # Tune these two for this task's agentview (view angle + distance).
+            # Example: pull back (+x) and raise (+z) to keep both the mug and the
+            # microwave in frame. Adjust quat to change the tilt if needed.
+            agentview_pos = [0.4, 0.15, 1.35]
+            agentview_quat = [
                 0.6380177736282349,
                 0.3048497438430786,
                 0.30484986305236816,
                 0.6380177736282349,
-            ],
+            ]
+
+        mujoco_arena.set_camera(
+            camera_name="agentview",
+            pos=agentview_pos,
+            quat=agentview_quat,
         )
 
         # For visualization purpose

@@ -214,7 +214,7 @@ class Libero_Floor_Manipulation(BDDLBaseDomain):
         # task "pick_up_the_butter_and_place_it_in_the_basket" (libero_object task-id 6):
         # move agentview 50cm along the line from the camera to the basket at ~(0, 0.26, 0.035)
         if "butter" in str(self.bddl_file_name) and "basket" in str(self.bddl_file_name):
-            agentview_pos = [0.5, 0.08, 0.45]
+            agentview_pos = [0.5, 0.15, 0.45]
         mujoco_arena.set_camera(
             camera_name="agentview",
             pos=agentview_pos,
